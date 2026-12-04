@@ -8,9 +8,9 @@
   "appt_doctor_count": 4,
   "appt_upcoming_count": 0,
   "appt_upcoming_minutes": 0,
-  "in_exam_remain": 46,
-  "in_exam_count": 5,
-  "estimated_minutes": 70,
+  "in_exam_remain": 36,
+  "in_exam_count": 4,
+  "estimated_minutes": 60,
   "current_slot": "10:40",
   "current_slots": [
     "10:40"
@@ -19,7 +19,7 @@
   "last_predicted_slot": "10:40",
   "last_predicted_slot_since": "2026-12-04T11:39:49.120532+09:00",
   "walkin_protected": false,
-  "updated_at": "2026-12-04T11:39:49.120532+09:00",
+  "updated_at": "2026-12-04T11:44:49.257861+09:00",
   "is_open": false,
   "is_holiday": false,
   "special_hours_today": null,
