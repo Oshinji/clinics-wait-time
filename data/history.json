@@ -4799,9 +4799,14 @@
       "date": "2026-12-07",
       "checkin": "09:45",
       "duration_min": 14
+    },
+    {
+      "date": "2026-12-07",
+      "checkin": "09:57",
+      "duration_min": 11
     }
   ],
-  "pt_ratio": 0.826,
-  "record_count": 960,
-  "updated_at": "2026-12-07T10:19:34.362112+09:00"
+  "pt_ratio": 0.8262,
+  "record_count": 961,
+  "updated_at": "2026-12-07T10:24:34.508931+09:00"
 }
