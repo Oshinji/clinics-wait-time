@@ -19,8 +19,8 @@
   "last_predicted_slot": "10:30",
   "last_predicted_slot_since": "2026-12-12T11:15:15.236236+09:00",
   "walkin_protected": false,
-  "updated_at": "2026-12-12T11:25:14.968823+09:00",
-  "is_open": true,
+  "updated_at": "2026-12-12T11:30:15.587225+09:00",
+  "is_open": false,
   "is_holiday": false,
   "special_hours_today": null,
   "error": null
