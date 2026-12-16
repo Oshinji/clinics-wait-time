@@ -5229,9 +5229,14 @@
       "date": "2026-12-16",
       "checkin": "09:04",
       "duration_min": 11
+    },
+    {
+      "date": "2026-12-16",
+      "checkin": "09:18",
+      "duration_min": 9
     }
   ],
-  "pt_ratio": 0.8279,
-  "record_count": 1046,
-  "updated_at": "2026-12-16T09:35:14.627269+09:00"
+  "pt_ratio": 0.8281,
+  "record_count": 1047,
+  "updated_at": "2026-12-16T09:40:13.278761+09:00"
 }
