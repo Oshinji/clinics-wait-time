@@ -1,6 +1,6 @@
 {
-  "count": 1,
-  "walkin_resin_count": 1,
+  "count": 0,
+  "walkin_resin_count": 0,
   "walkin_shoshin_count": 0,
   "walkin_shoshin_minutes": 0,
   "appt_count": 12,
@@ -10,18 +10,17 @@
   "appt_upcoming_minutes": 50,
   "in_exam_remain": 32,
   "in_exam_count": 4,
-  "estimated_minutes": 144,
-  "current_slot": "15:00",
+  "estimated_minutes": 141,
+  "current_slot": "15:05",
   "current_slots": [
-    "15:00",
     "15:05",
-    "15:15"
+    "15:30"
   ],
   "walkin_in_exam": true,
   "last_predicted_slot": "15:30",
   "last_predicted_slot_since": "2026-12-18T15:37:42.101937+09:00",
   "walkin_protected": false,
-  "updated_at": "2026-12-18T15:42:42.170943+09:00",
+  "updated_at": "2026-12-18T15:47:41.897502+09:00",
   "is_open": true,
   "is_holiday": false,
   "special_hours_today": null,
