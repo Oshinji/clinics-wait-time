@@ -17,8 +17,8 @@
   "last_predicted_slot": null,
   "last_predicted_slot_since": null,
   "walkin_protected": false,
-  "updated_at": "2026-12-23T16:55:36.847980+09:00",
-  "is_open": true,
+  "updated_at": "2026-12-23T17:00:36.638695+09:00",
+  "is_open": false,
   "is_holiday": false,
   "special_hours_today": null,
   "error": "ページ読み込みタイムアウト (URL: https://karte.medley.life/d)"
