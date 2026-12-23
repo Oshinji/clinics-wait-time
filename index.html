@@ -188,8 +188,9 @@ html.embed .card { margin: 0 auto; min-height: 0; }
 
     if(data && data.error){
       h = '<div class="hero">'
-        +'<div class="status-badge off">情報を取得できませんでした</div>'
-        +'<div class="state-big">しばらくしてから<br>再度ご確認ください</div>'
+        +'<div class="status-badge off">表示を一時停止中</div>'
+        +'<div class="state-big">現在、待ち時間の表示を<br>一時停止しております</div>'
+        +'<div class="state-resume-note">ご不便をおかけし申し訳ございません</div>'
         +'</div>';
       setContent(el, h + hoursHtml(s));
       return;
