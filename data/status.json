@@ -17,9 +17,9 @@
   "last_predicted_slot": null,
   "last_predicted_slot_since": null,
   "walkin_protected": false,
-  "updated_at": "2026-12-23T18:45:06.535059+09:00",
+  "updated_at": "2026-12-23T18:50:36.434210+09:00",
   "is_open": false,
   "is_holiday": false,
   "special_hours_today": null,
-  "error": "ElementHandle.click: Element is not attached to the DOM\nCall log:\n  - attempting click action\n  -     - waiting for element to be visible, enabled and stable\n"
+  "error": "ページ読み込みタイムアウト (URL: https://karte.medley.life/d)"
 }
