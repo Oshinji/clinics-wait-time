@@ -13,7 +13,8 @@ import sys
 from datetime import datetime, time as dt_time, timezone, timedelta
 from pathlib import Path
 
-from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeout
+from playwright.async_api import (async_playwright, Error as PlaywrightError,
+                                  TimeoutError as PlaywrightTimeout)
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -285,18 +286,31 @@ async def do_login(page):
 async def wait_for_page(page, context):
     """テーブルまたはログインフォームが表示されるまで待ち、必要ならログインする"""
     print(f"ページ待機中... URL: {page.url}")
-    logout_btn = await page.query_selector(
-        'button:has-text("ログインへ戻る"), a:has-text("ログインへ戻る")'
-    )
-    if logout_btn:
-        print("「ログアウトしました」画面を検出 → ログインへ戻るをクリック")
+    # ログアウト画面は表示直後に「ログインへ戻る」→「トップへ戻る」の別画面へ切り替わる
+    # （2026-12-23〜）。ボタンが途中で消えることがあるため、テーブルかログインフォームが
+    # 出るまで、その時点で出ているボタンを押し直す。
+    ready = 'tbody tr, input[type="password"]'
+    back_btn = page.locator(
+        'button:has-text("ログインへ戻る"), a:has-text("ログインへ戻る"), '
+        'button:has-text("トップへ戻る"), a:has-text("トップへ戻る")'
+    ).first
+    for _ in range(10):   # 最大約30秒
+        try:
+            await page.wait_for_selector(ready, timeout=1000)
+            break
+        except PlaywrightTimeout:
+            pass
+        if await back_btn.count() == 0:
+            await page.wait_for_timeout(1000)
+            continue
+        print("ログアウト画面を検出 → ログイン画面へ戻るボタンをクリック")
         await save_debug_screenshot(page, "debug_logout_screen.png")
-        await logout_btn.click()
-        await page.wait_for_load_state("networkidle", timeout=15000)
+        try:
+            await back_btn.click(timeout=2000)
+        except PlaywrightError as e:
+            print(f"  クリックできず再試行: {str(e).splitlines()[0]}")
     try:
-        await page.wait_for_selector(
-            'tbody tr, input[type="password"]', timeout=30000
-        )
+        await page.wait_for_selector(ready, timeout=10000)
     except PlaywrightTimeout:
         await save_debug_screenshot(page, "debug_no_element.png")
         raise RuntimeError(f"ページ読み込みタイムアウト (URL: {page.url})")
