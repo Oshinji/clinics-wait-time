@@ -17,10 +17,10 @@
     "10:30"
   ],
   "walkin_in_exam": true,
-  "last_predicted_slot": "10:30",
-  "last_predicted_slot_since": "2026-12-26T10:45:16.294728+09:00",
+  "last_predicted_slot": null,
+  "last_predicted_slot_since": null,
   "walkin_protected": false,
-  "updated_at": "2026-12-26T11:05:15.904009+09:00",
+  "updated_at": "2026-12-26T11:10:16.234190+09:00",
   "is_open": false,
   "is_holiday": false,
   "special_hours_today": {
