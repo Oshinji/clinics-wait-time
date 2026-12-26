@@ -3,7 +3,7 @@
   "walkin_resin_count": 0,
   "walkin_shoshin_count": 1,
   "walkin_shoshin_minutes": 10,
-  "appt_count": 2,
+  "appt_count": 1,
   "appt_minutes": 10,
   "appt_doctor_count": 1,
   "appt_upcoming_count": 0,
@@ -19,7 +19,7 @@
   "last_predicted_slot": "11:30",
   "last_predicted_slot_since": "2026-12-26T12:20:16.390867+09:00",
   "walkin_protected": false,
-  "updated_at": "2026-12-26T12:20:16.422722+09:00",
+  "updated_at": "2026-12-26T12:25:16.018758+09:00",
   "is_open": false,
   "is_holiday": false,
   "special_hours_today": {
