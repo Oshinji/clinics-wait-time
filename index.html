@@ -137,14 +137,14 @@ html.embed .card { margin: 0 auto; min-height: 0; }
   var hoursHtml  = ClinicCommon.hoursHtml;
   var setContent = ClinicCommon.setContent;
 
-  // 午後は予約の方のみ・当日受付なしの日（YYYY-MM-DD）。
-  // 待ち時間データが届かなくても案内できるよう status.json を介さずここで持つ。
-  var PM_APPT_ONLY_DATES = [];
+  // この日（YYYY-MM-DD）以降、午後の診療は予約制（待ち時間は表示しない）。
+  // 文言は公式HPのお知らせ（2026.12.08）に合わせている。
+  var PM_APPT_ONLY_FROM = '2027-01-01';
   function isPmApptOnlyToday(){
     var today = new Date(new Date().getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-    return PM_APPT_ONLY_DATES.indexOf(today) !== -1;
+    return today >= PM_APPT_ONLY_FROM;
   }
-  var PM_APPT_ONLY_NOTE = '当日受付はお受けできません<br>電気治療は終日ご利用いただけます';
+  var PM_APPT_ONLY_NOTE = '急なケガや強い痛みの方は<br>お電話でご相談ください（029-239-5777）<br>電気治療は予約不要です';
 
   // data.special_hours_today がある日（holidays.jsonの臨時受付時間）は
   // 午前のみ・時刻上書きの単一セッションとして扱い、午後の状態には遷移しない。
@@ -163,6 +163,8 @@ html.embed .card { margin: 0 auto; min-height: 0; }
     var pmEnd    = (w===6) ? toMin('16:00') : toMin('17:00');
     var pmEndStr = (w===6) ? '16:00' : '17:00';
     var ctx = { pmEndStr: pmEndStr, amEndStr: '11:00', pmApptOnly: isPmApptOnlyToday() };
+    // 予約制の案内は、電気治療の受付終了（17:30、土曜16:30）まで出す
+    if(ctx.pmApptOnly) pmEnd += 30;
     if(w===0||w===4)         return {t:'hol', ctx:ctx};
     if(n<toMin('08:30'))     return {t:'pre', ctx:ctx};
     if(n<toMin('11:00'))     return {t:'open', half:'am', ctx:ctx};
@@ -176,10 +178,22 @@ html.embed .card { margin: 0 auto; min-height: 0; }
     var el = document.getElementById('content');
     var h  = '';
 
+    // 祝日・臨時休診: クライアント時刻のセッション判定より優先
+    if(data && data.is_holiday){
+      h = '<div class="hero">'
+        +'<div class="status-badge off">休診日</div>'
+        +'<div class="state-big">本日は休診日です</div>'
+        +'<div class="state-resume-note">またのご来院をお待ちしております</div>'
+        +'</div>';
+      setContent(el, h + hoursHtml(s));
+      return;
+    }
+
+    // 午後予約制: 待ち時間データを使わないので、取得エラー時もこの案内を出す
     if(s.t === 'pmappt'){
       h = '<div class="hero">'
-        +'<div class="status-badge off">当日受付なし</div>'
-        +'<div class="state-big">本日午後は<br>ご予約の患者様のみの<br>診察です</div>'
+        +'<div class="status-badge busy">予約制</div>'
+        +'<div class="state-big">午後の診療は<br>予約制です</div>'
         +'<div class="state-resume-note">'+PM_APPT_ONLY_NOTE+'</div>'
         +'</div>';
       setContent(el, h + hoursHtml(s));
@@ -191,17 +205,6 @@ html.embed .card { margin: 0 auto; min-height: 0; }
         +'<div class="status-badge off">表示を一時停止中</div>'
         +'<div class="state-big">現在、待ち時間の表示を<br>一時停止しております</div>'
         +'<div class="state-resume-note">ご不便をおかけし申し訳ございません</div>'
-        +'</div>';
-      setContent(el, h + hoursHtml(s));
-      return;
-    }
-
-    // 祝日・臨時休診: クライアント時刻のセッション判定より優先
-    if(data && data.is_holiday){
-      h = '<div class="hero">'
-        +'<div class="status-badge off">休診日</div>'
-        +'<div class="state-big">本日は休診日です</div>'
-        +'<div class="state-resume-note">またのご来院をお待ちしております</div>'
         +'</div>';
       setContent(el, h + hoursHtml(s));
       return;
@@ -231,7 +234,7 @@ html.embed .card { margin: 0 auto; min-height: 0; }
           +'<div class="status-badge busy">午前の受付終了</div>'
           +'<div class="state-big">午前の受付は<br>終了いたしました</div>'
           +(s.ctx.pmApptOnly
-            ? '<div class="state-resume-note">午後はご予約の患者様のみの診察です<br>'+PM_APPT_ONLY_NOTE+'</div>'
+            ? '<div class="state-resume-note">午後の診療は予約制です<br>'+PM_APPT_ONLY_NOTE+'</div>'
             : '')
           +'</div>';
         break;
