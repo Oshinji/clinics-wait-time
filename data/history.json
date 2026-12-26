@@ -4924,9 +4924,39 @@
       "date": "2026-12-26",
       "checkin": "09:26",
       "duration_min": 104
+    },
+    {
+      "date": "2026-12-26",
+      "checkin": "10:37",
+      "duration_min": 8
+    },
+    {
+      "date": "2026-12-26",
+      "checkin": "10:46",
+      "duration_min": 20
+    },
+    {
+      "date": "2026-12-26",
+      "checkin": "10:53",
+      "duration_min": 17
+    },
+    {
+      "date": "2026-12-26",
+      "checkin": "10:56",
+      "duration_min": 15
+    },
+    {
+      "date": "2026-12-26",
+      "checkin": "10:57",
+      "duration_min": 13
+    },
+    {
+      "date": "2026-12-26",
+      "checkin": "11:13",
+      "duration_min": 2
     }
   ],
-  "pt_ratio": 0.8051,
-  "record_count": 985,
-  "updated_at": "2026-12-26T11:25:16.465954+09:00"
+  "pt_ratio": 0.8052,
+  "record_count": 991,
+  "updated_at": "2026-12-26T11:30:16.665430+09:00"
 }
